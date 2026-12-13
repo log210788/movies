@@ -1,1833 +1,394 @@
 ﻿<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Tony's Peaceful English Sanctuary | Latest Lesson Transcript & Vocabulary</title>
-
-  <!-- Google Fonts: Cormorant Garamond (Literary Serif), Plus Jakarta Sans (Soft Modern UI), JetBrains Mono (Timestamps & IPA) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            parchment: {
-              50: '#fbf9f5',
-              100: '#f6f1e7',
-              200: '#ede3d1',
-              300: '#dfd0b5',
-              400: '#cbb38e',
-              500: '#b6966b',
-            },
-            autumn: {
-              50: '#fcf6f0',
-              100: '#f7e9db',
-              200: '#eed0b5',
-              300: '#e2b086',
-              400: '#d38c57',
-              500: '#be6f38',
-              600: '#a3582b',
-              700: '#854524',
-              800: '#6c3921',
-            },
-            sage: {
-              50: '#f4f7f5',
-              100: '#e4ece7',
-              200: '#cadad1',
-              300: '#a5bfb1',
-              400: '#7b9f8d',
-              500: '#5b826f',
-              600: '#476858',
-              700: '#3a5448',
-              800: '#30443b',
-            },
-            slatewarm: {
-              700: '#3d4441',
-              800: '#2b312e',
-              900: '#1e2321',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- GSAP for Gentle Animations -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
-  <!-- Popper & Tippy.js for Interactive Vocabulary Explanations -->
-  <script src="https://unpkg.com/@popperjs/core@2"></script>
-  <script src="https://unpkg.com/tippy.js@6"></script>
-  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/animations/shift-away.css" />
-
-  <!-- Canvas Confetti for Gentle Practice Encouragement -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-  <style>
-    :root {
-      --bg-base: #f9f6f0;
-      --bg-card: rgba(255, 253, 249, 0.90);
-      --bg-subcard: rgba(255, 255, 255, 0.94);
-      --border-soft: #e6decb;
-      --border-accent: #d9c8b0;
-      --text-main: #2b312e;
-      --text-muted: #5c6660;
-      --grad-1: rgba(238, 208, 181, 0.42);
-      --grad-2: rgba(202, 218, 209, 0.48);
-      --grad-3: rgba(246, 241, 231, 0.70);
-    }
-
-    body[data-theme="winchester"] {
-      --bg-base: #f3f6f5;
-      --bg-card: rgba(252, 254, 253, 0.91);
-      --bg-subcard: rgba(255, 255, 255, 0.95);
-      --border-soft: #d7e2dc;
-      --border-accent: #b8ccc2;
-      --text-main: #26312d;
-      --text-muted: #52635c;
-      --grad-1: rgba(202, 218, 209, 0.50);
-      --grad-2: rgba(219, 228, 238, 0.48);
-      --grad-3: rgba(244, 240, 230, 0.55);
-    }
-
-    body[data-theme="twilight"] {
-      --bg-base: #f5efe6;
-      --bg-card: rgba(253, 249, 242, 0.92);
-      --bg-subcard: rgba(255, 252, 247, 0.96);
-      --border-soft: #e2d2be;
-      --border-accent: #cfaea0;
-      --text-main: #2d2622;
-      --text-muted: #665850;
-      --grad-1: rgba(226, 176, 134, 0.36);
-      --grad-2: rgba(214, 196, 176, 0.42);
-      --grad-3: rgba(235, 220, 202, 0.55);
-    }
-
-    body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(at 8% 5%, var(--grad-1) 0px, transparent 52%),
-        radial-gradient(at 92% 18%, var(--grad-2) 0px, transparent 52%),
-        radial-gradient(at 50% 88%, var(--grad-3) 0px, transparent 58%);
-      background-attachment: fixed;
-      color: var(--text-main);
-      transition: background-color 0.5s ease, color 0.4s ease;
-      overflow-x: hidden;
-    }
-
-    .sanctuary-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 12px 36px -10px rgba(91, 130, 111, 0.08), 0 4px 14px -3px rgba(43, 49, 46, 0.04);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .sanctuary-subcard {
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 4px 14px -4px rgba(43, 49, 46, 0.04);
-      transition: all 0.25s ease;
-    }
-
-    /* Inline Vocabulary Highlight in Transcript */
-    .vocab-mark {
-      display: inline-block;
-      background: linear-gradient(120deg, rgba(226, 176, 134, 0.25) 0%, rgba(165, 191, 177, 0.28) 100%);
-      border-bottom: 2px dashed #a3582b;
-      color: #5b3216;
-      font-weight: 600;
-      padding: 0px 5px;
-      margin: 0 1px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .vocab-mark:hover, .vocab-mark.active-vocab {
-      background: linear-gradient(120deg, rgba(190, 111, 56, 0.25) 0%, rgba(91, 130, 111, 0.32) 100%);
-      border-bottom-style: solid;
-      border-bottom-color: #476858;
-      transform: translateY(-1px);
-      box-shadow: 0 3px 10px rgba(163, 88, 43, 0.14);
-    }
-
-    body.hide-vocab-highlights .vocab-mark {
-      background: transparent !important;
-      border-bottom: none !important;
-      color: inherit !important;
-      font-weight: inherit !important;
-      padding: 0 !important;
-      box-shadow: none !important;
-    }
-
-    /* Note-taker fix badge */
-    .asr-fix-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f4f7f5;
-      color: #476858;
-      border: 1px solid #cadad1;
-      padding: 1px 7px;
-      border-radius: 999px;
-      margin-left: 4px;
-      vertical-align: middle;
-    }
-
-    body.hide-asr-fixes .asr-fix-pill {
-      display: none !important;
-    }
-
-    /* Custom Tippy Tooltip Theme: Peaceful Autumn */
-    .tippy-box[data-theme~='autumn-sanctuary'] {
-      background-color: #fffdf9;
-      color: #2b312e;
-      border: 1px solid #dfd0b5;
-      border-radius: 1rem;
-      box-shadow: 0 20px 38px -8px rgba(61, 68, 65, 0.16), 0 6px 16px -4px rgba(163, 88, 43, 0.08);
-      padding: 0.35rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='top'] > .tippy-arrow::before {
-      border-top-color: #dfd0b5;
-    }
-    .tippy-box[data-theme~='autumn-sanctuary'][data-placement^='bottom'] > .tippy-arrow::before {
-      border-bottom-color: #dfd0b5;
-    }
-
-    /* Highlight pulse when jumping to a transcript line */
-    @keyframes gentleGlow {
-      0% { background-color: rgba(226, 176, 134, 0.45); transform: scale(1.005); }
-      50% { background-color: rgba(165, 191, 177, 0.38); }
-      100% { background-color: transparent; transform: scale(1); }
-    }
-    .turn-highlight-flash {
-      animation: gentleGlow 2.8s ease-out;
-    }
-
-    @media print {
-      .no-print, #autumn-breeze-canvas { display: none !important; }
-      body { background: #fff !important; }
-      .sanctuary-card, .sanctuary-subcard { box-shadow: none !important; border: 1px solid #ccc !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tony's Christmas notes</title>
+<meta name="description" content="Tony's English lesson notes for the week of 14 December 2026: Battersea, networking vocabulary, Christmas in London, fun facts and a cracker game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfdff,#0b1f18);--ink:light-dark(#14211c,#eef5f1);--mute:light-dark(#4d5e57,#a9bdb4);
+--pine:#0f3d2e;--pine2:light-dark(#eaf3ee,#12302a);--berry:#c8102e;--berryink:light-dark(#b00d27,#ff7085);
+--gold:#f4c542;--card:light-dark(#ffffff,#10291f);--rule:light-dark(#d8e4de,#24433a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,7vw,68px)}
+h2{font-size:clamp(32px,5vw,46px)}
+h3{font-size:20px;margin:26px 0 8px}
+a{color:var(--berryink)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+header{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:34px 0}
+@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{margin:0 0 6px;font-weight:800;color:var(--gold)}
+header p.lede{font-size:18px;max-width:52ch;margin:12px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+header svg{display:block;width:100%;height:auto}
+.lights{display:block;width:100%;height:26px;background:var(--pine)}
+nav{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .in{display:flex;gap:6px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:10px 18px;align-items:center}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 13px;border-radius:99px}
+nav a:hover{background:var(--pine2)}
+nav button{flex:none;margin-left:auto;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:40px}
+section{padding:46px 0}
+section.alt{background:var(--pine2)}
+.why{color:var(--mute);max-width:70ch;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.card h4{margin:0 0 4px;font-size:18px}
+.card p{margin:0 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--berryink);margin-bottom:4px}
+.say{font-style:italic;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.topic{border-left:5px solid var(--berry);background:var(--card);border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 14px}
+.topic b.t{display:block;font-size:18px;margin-bottom:4px}
+.topic p{margin:0}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.v{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.v .w{font-weight:800;font-size:19px}
+.v .ipa{color:var(--mute);font-size:14px;margin-left:6px}
+.v p{margin:6px 0 0}
+.v .ex{font-style:italic;color:var(--mute);font-size:15.5px}
+.v .es{font-size:14px;margin-top:6px;color:var(--berryink);font-weight:700}
+.speak{float:right;border:0;background:var(--pine2);color:var(--ink);border-radius:99px;width:36px;height:36px;cursor:pointer;font-size:15px}
+.polish{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 14px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.polish .a{color:var(--mute)}
+.polish .arr{color:var(--berry);font-weight:800}
+.polish .b{font-weight:700}
+.polish .n{grid-column:1/-1;font-size:14.5px;color:var(--mute);margin:-4px 0 10px;border-bottom:1px dashed var(--rule);padding-bottom:10px}
+@media(max-width:600px){.polish{grid-template-columns:minmax(0,1fr)}.polish .arr{display:none}.polish .n{margin-top:0}}
+.tf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.fact{background:var(--card);border:2px solid var(--rule);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.fact .st{font-weight:700;font-size:17.5px;margin:0}
+.fact .btns{display:flex;gap:8px}
+.fact button{flex:1;font:inherit;font-weight:800;border-radius:99px;border:2px solid var(--pine);background:transparent;color:var(--ink);padding:8px 0;cursor:pointer;min-height:44px}
+.fact button:hover{background:var(--pine2)}
+.fact .ans{display:none;margin:0}
+.fact.done .ans{display:block}
+.fact.done .btns{display:none}
+.fact.right{border-color:#1f8a4c}.fact.wrong{border-color:var(--berry)}
+.fact .verdict{font-weight:800}
+.fact.right .verdict{color:#1f8a4c}.fact.wrong .verdict{color:var(--berryink)}
+.score{font-weight:800;font-size:18px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+td:first-child{font-weight:700}
+.phr li{margin:8px 0}.phr span{display:block;color:var(--mute);font-size:15px}
+details{border:1px solid var(--rule);border-radius:12px;padding:0 16px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
+details p{margin:0 0 12px}
+.recipe{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.recipe ul{margin:6px 0 0;padding-left:1.2em}
+.crks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:12px}
+.crk{background:var(--card);border:2px solid var(--rule);border-radius:12px;padding:14px 8px 8px;cursor:pointer;font:inherit;color:var(--ink);min-height:44px}
+.crk:hover,.crk.on{border-color:var(--berry)}
+.crk svg{display:block;width:100%;height:auto;overflow:visible}
+.crk g{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.crk.pulled .l{transform:translateX(-12px) rotate(-10deg)}
+.crk.pulled .r{transform:translateX(12px) rotate(10deg)}
+.crk.pulled{opacity:.55}.crk.pulled.on{opacity:1}
+.crk span{display:block;font-weight:800;margin-top:6px}
+.bang{display:none;background:var(--card);border:2px solid var(--berry);border-radius:14px;padding:18px 20px;margin-top:18px}
+.bang.show{display:block;animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:none;opacity:1}}
+.bang .joke{font-size:20px;font-weight:800;margin:0 0 6px}
+.bang .lbl{color:var(--berryink);font-weight:800;margin:16px 0 4px}
+.timer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.timer button{font:inherit;font-weight:800;background:var(--pine);color:#fff;border:0;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.timer output{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+footer{background:var(--berry);color:#fff;padding:34px 0}
+footer ul{margin:10px 0 0;padding-left:1.2em}
+footer .sm{font-size:14px;opacity:.85;margin-top:16px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body data-theme="kensington" class="font-sans antialiased min-h-screen selection:bg-autumn-200 selection:text-slatewarm-900 relative">
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-  <!-- CALMING AUTUMN BREEZE CANVAS OVERLAY -->
-  <canvas id="autumn-breeze-canvas" class="fixed inset-0 pointer-events-none z-20 opacity-80"></canvas>
+<header>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Tony's English notes · week of 14 December 2026</p>
+      <h1>A very London Christmas</h1>
+      <p class="lede">This week: Battersea, a Financial Times article on networking, a cocktail to try, and everything you need for Christmas with the in-laws in Richmond.</p>
+      <div class="chips"><span>Battersea Power Station</span><span>Networking vocabulary</span><span>Christmas words</span><span>Fun facts quiz</span><span>Cracker game</span></div>
+    </div>
+    <svg viewBox="0 0 600 330" role="img" aria-label="Battersea Power Station at night in the snow, with fairy lights">
+      <circle cx="520" cy="60" r="26" fill="#fdf3c4"/><circle cx="532" cy="52" r="24" fill="#0f3d2e"/>
+      <g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="2"/><circle cx="150" cy="80" r="1.5"/><circle cx="260" cy="30" r="2"/><circle cx="420" cy="90" r="1.5"/><circle cx="380" cy="25" r="2"/><circle cx="560" cy="130" r="1.5"/><circle cx="30" cy="120" r="1.5"/></g>
+      <g fill="#f2f6f4">
+        <path d="M98 70 h22 l6 140 h-34z"/><path d="M178 70 h22 l6 140 h-34z"/>
+        <path d="M400 70 h22 l6 140 h-34z"/><path d="M480 70 h22 l6 140 h-34z"/>
+      </g>
+      <g stroke="#cfd9d4" stroke-width="2"><path d="M104 74v134M114 74v134M184 74v134M194 74v134M406 74v134M416 74v134M486 74v134M496 74v134"/></g>
+      <rect x="80" y="150" width="440" height="120" fill="#9c4a2c"/>
+      <rect x="80" y="150" width="440" height="10" fill="#7d3a22"/>
+      <rect x="210" y="120" width="180" height="150" fill="#ad5634"/>
+      <g fill="#7d3a22"><rect x="226" y="140" width="10" height="110"/><rect x="252" y="140" width="10" height="110"/><rect x="278" y="140" width="10" height="110"/><rect x="312" y="140" width="10" height="110"/><rect x="338" y="140" width="10" height="110"/><rect x="364" y="140" width="10" height="110"/></g>
+      <g fill="#ffd66b"><rect x="100" y="180" width="14" height="22" rx="2"/><rect x="130" y="180" width="14" height="22" rx="2"/><rect x="160" y="180" width="14" height="22" rx="2"/><rect x="426" y="180" width="14" height="22" rx="2"/><rect x="456" y="180" width="14" height="22" rx="2"/><rect x="486" y="180" width="14" height="22" rx="2"/></g>
+      <path d="M80 150 Q140 170 210 150 Q300 172 390 150 Q460 170 520 150" fill="none" stroke="#1d2a24" stroke-width="1.5"/>
+      <g id="bulbs"></g>
+      <g fill="#fff"><path d="M92 70 h40 v8 h-40z"/><path d="M172 70 h40 v8 h-40z"/><path d="M394 70 h40 v8 h-40z"/><path d="M474 70 h40 v8 h-40z"/><path d="M76 146 h448 v8 h-448z"/><path d="M206 116 h188 v8 h-188z"/></g>
+      <path d="M0 268 Q150 255 300 268 T600 266 V330 H0z" fill="#f2f6f4"/>
+      <path d="M0 300 Q160 290 320 302 T600 298 V330 H0z" fill="#d7e3dd"/>
+      <g transform="translate(40 230)"><path d="M20 0 L40 40 H0z" fill="#1e6b4a"/><path d="M20 14 L44 56 H-4z" fill="#1e6b4a"/><rect x="16" y="56" width="8" height="10" fill="#5b3a26"/><circle cx="20" cy="-3" r="5" fill="#f4c542"/></g>
+      <g transform="translate(540 236)"><path d="M18 0 L36 36 H0z" fill="#1e6b4a"/><path d="M18 12 L40 50 H-4z" fill="#1e6b4a"/><rect x="14" y="50" width="8" height="10" fill="#5b3a26"/></g>
+    </svg>
+  </div>
+</header>
 
-  <!-- STICKY PEACEFUL NAVIGATION & ATMOSPHERE BAR -->
-  <header class="sticky top-0 z-40 border-b border-[#e6decb]/90 bg-[#fbf9f5]/85 backdrop-blur-md no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div id="brand-initial" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-600 via-sage-500 to-autumn-500 flex items-center justify-center text-white font-serif text-xl font-bold shadow-sm">
-          D
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="brand-title" class="font-serif font-bold text-lg sm:text-xl tracking-tight text-slatewarm-900">Diego's Peaceful English Sanctuary</span>
-            <span id="brand-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-sage-100 text-sage-800 border border-sage-200">
-              Lesson 02 • The 16-Second Pitch, Economic Debate, Two Truths and a Lie & Game of Life
-            </span>
-          </div>
-          <p id="brand-subtitle" class="text-[11px] text-stone-500 hidden md:block">A calm, tidy space with your corrected lesson transcript, timestamps, and flagged vocabulary</p>
-        </div>
+<nav aria-label="Sections"><div class="in">
+  <a href="#recap">Lesson recap</a><a href="#words">Words</a><a href="#facts">Fun facts</a><a href="#christmas">Christmas</a><a href="#london">London ideas</a><a href="#crackers">Crackers</a><a href="#homework">Homework</a>
+  <button id="snowBtn" type="button" aria-pressed="true">Snow: on</button>
+</div></nav>
+
+<section id="recap">
+  <div class="wrap">
+    <h2>What we talked about</h2>
+    <p class="why">Two lessons this week: the Preply lesson (elections, the networking article and Battersea) and our Christmas chat (mince pies, Boxing Day and Secret Santa).</p>
+    <div class="two">
+      <div>
+        <h3>Lesson one: networking and Battersea</h3>
+        <div id="topics1"></div>
       </div>
-
-      <!-- Calming Atmosphere Controls -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="flex items-center gap-1.5 bg-white/90 border border-[#dfd0b5] rounded-xl px-2.5 py-1 shadow-sm">
-          <button id="soundscape-btn" onclick="toggleSoundscape()" class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 hover:text-sage-900 transition px-1.5 py-0.5 rounded-lg">
-            <i data-lucide="wind" class="w-3.5 h-3.5 text-autumn-600"></i>
-            <span id="soundscape-label">London Breeze Audio: Off</span>
-          </button>
-          <select id="soundscape-preset" onchange="changeSoundscapePreset(this.value)" class="text-[11px] bg-parchment-50 border border-parchment-200 rounded-lg px-1.5 py-0.5 text-stone-700 focus:outline-none">
-            <option value="breeze">🍂 Kensington Breeze</option>
-            <option value="rain">🌧️ Soft London Rain</option>
-            <option value="study">🕯️ Warm Study Hearth</option>
-          </select>
-          <input id="soundscape-volume" type="range" min="0.05" max="0.6" step="0.05" value="0.22" oninput="updateSoundscapeVolume(this.value)" class="w-14 accent-sage-600 cursor-pointer hidden sm:block" />
-        </div>
-
-        <button id="leaves-toggle-btn" onclick="cycleLeafBreeze()" class="px-2.5 py-1.5 rounded-xl bg-white/90 hover:bg-autumn-50 border border-[#dfd0b5] text-xs font-medium text-stone-700 flex items-center gap-1.5 shadow-sm transition">
-          <i data-lucide="leaf" class="w-3.5 h-3.5 text-autumn-600"></i>
-          <span id="leaves-label" class="hidden sm:inline">Leaves: Gentle</span>
-        </button>
-
-        <div class="flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl px-2 py-1 shadow-sm text-xs">
-          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage-600"></i>
-          <button onclick="setVoiceRate(0.85)" id="rate-slow" class="px-1.5 py-0.5 rounded-md text-[11px] text-stone-600 hover:bg-parchment-100 transition">0.85×</button>
-          <button onclick="setVoiceRate(1.0)" id="rate-normal" class="px-1.5 py-0.5 rounded-md text-[11px] bg-sage-600 text-white font-semibold transition">UK 1×</button>
-        </div>
-
-        <div class="hidden lg:flex items-center gap-1 bg-white/90 border border-[#dfd0b5] rounded-xl p-1 text-[11px] shadow-sm">
-          <button onclick="setThemeMood('kensington')" id="theme-kensington" class="px-2 py-0.5 rounded-lg bg-autumn-100 text-autumn-800 font-semibold transition">Bath Stone</button>
-          <button onclick="setThemeMood('winchester')" id="theme-winchester" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Winchester Mist</button>
-          <button onclick="setThemeMood('twilight')" id="theme-twilight" class="px-2 py-0.5 rounded-lg text-stone-600 hover:text-stone-900 transition">Warm Study</button>
+      <div>
+        <h3>Lesson two: Christmas plans</h3>
+        <div id="topics2"></div>
+        <div class="recipe">
+          <span class="tag">Louie's cocktail tip</span>
+          <h4 style="margin:0 0 4px;font-size:18px">Trinidad sour: a Christmassy amaretto sour</h4>
+          <p style="margin:0">You said your go-to drink is an amaretto sour, no ice. Try this next:</p>
+          <ul><li><b>Orgeat syrup</b>: almond syrup, similar to amaretto</li><li><b>Angostura bitters</b>: lots of it! "The salt and pepper of cocktails"</li><li><b>Lemon juice</b></li><li><b>Rye whiskey</b></li></ul>
+          <p class="say" style="margin-top:8px">No egg white needed: the bitters make the froth.</p>
         </div>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- MAIN CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7 relative z-10">
+<section id="words" class="alt">
+  <div class="wrap">
+    <h2>Words from this week</h2>
+    <p class="why">Tap 🔊 to hear the word in a British voice. The Spanish line helps with false friends.</p>
+    <div class="vocab" id="vocab"></div>
+    <h3>Phrase upgrades</h3>
+    <p class="why" style="margin-top:0">Things you said this week, plus how a native speaker would say them.</p>
+    <div class="polish" id="polish"></div>
+  </div>
+</section>
 
-    <!-- HERO BANNER -->
-    <section class="sanctuary-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-        <div class="lg:col-span-8 space-y-3.5">
-          <div id="hero-meta-pill" class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-sage-100/90 border border-sage-200 text-sage-800 text-xs font-medium"></div>
-          <h1 id="hero-heading" class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slatewarm-900 leading-[1.16]"></h1>
-          <p id="hero-intro" class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-3xl"></p>
-        </div>
+<section id="facts">
+  <div class="wrap">
+    <h2>True or false?</h2>
+    <p class="why">Fun facts about Battersea Power Station and the famous bagel shops on Brick Lane. Guess first, then read the answer.</p>
+    <p class="score" id="score" aria-live="polite">Score: 0 / 0</p>
+    <h3>Battersea Power Station</h3>
+    <div class="tf" id="tfB"></div>
+    <h3>The Brick Lane bagel shops</h3>
+    <div class="tf" id="tfS"></div>
+  </div>
+</section>
 
-        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
-          <div onclick="switchTab('transcript')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-autumn-400 transition shadow-sm">
-            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-duration">Full Dialogue Log</div>
-            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Full Transcript</div>
-            <p class="text-[11px] text-stone-600 mt-0.5">Every turn tidied with inline vocab & timestamps</p>
-          </div>
-          <div onclick="switchTab('vocab')" class="cursor-pointer p-4 rounded-2xl bg-sage-50/95 border border-sage-200 hover:border-sage-400 transition shadow-sm">
-            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700" id="stat-vocab-count">52 Items</div>
-            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Vocabulary & Idioms</div>
-            <p class="text-[11px] text-stone-600 mt-0.5">B2–C2 words, UK audio & Spanish equivalents</p>
-          </div>
-          <div onclick="switchTab('fixes')" class="cursor-pointer p-4 rounded-2xl bg-autumn-50/95 border border-autumn-200 hover:border-autumn-400 transition shadow-sm">
-            <div class="text-[11px] font-mono font-semibold uppercase text-autumn-700" id="stat-fixes-count">12 Fixes</div>
-            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Note-Taker Fixes</div>
-            <p class="text-[11px] text-stone-600 mt-0.5">Sorted speech-to-text errors & 6 phrasing polishes</p>
-          </div>
-          <div onclick="switchTab('places')" class="cursor-pointer p-4 rounded-2xl bg-parchment-50/95 border border-parchment-300 hover:border-sage-400 transition shadow-sm">
-            <div class="text-[11px] font-mono font-semibold uppercase text-sage-700">Masterclass</div>
-            <div class="font-serif font-bold text-slatewarm-900 text-lg mt-0.5">Topics & Practice</div>
-            <p class="text-[11px] text-stone-600 mt-0.5">Stage breakdowns, flashcards & quiz</p>
-          </div>
-        </div>
+<section id="christmas" class="alt">
+  <div class="wrap">
+    <h2>Christmas with the in-laws</h2>
+    <p class="why">British Christmas words you'll hear on the day, plus phrases that make a great impression on the family.</p>
+    <div class="two">
+      <div>
+        <h3>Words you'll hear on the day</h3>
+        <table><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody id="xvocab"></tbody></table>
       </div>
-    </section>
-
-    <!-- 5-TAB NAVIGATION BAR -->
-    <nav class="sanctuary-card rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2 no-print">
-      <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-        <button onclick="switchTab('transcript')" id="tab-btn-transcript" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm">
-          <i data-lucide="message-square-quote" class="w-4 h-4"></i>
-          <span>1. Lesson Transcript & Inline Vocab</span>
-        </button>
-        <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
-          <i data-lucide="book-marked" class="w-4 h-4 text-autumn-600"></i>
-          <span>2. Vocabulary Dictionary</span>
-        </button>
-        <button onclick="switchTab('fixes')" id="tab-btn-fixes" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
-          <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
-          <span>3. Note-Taker Fixes & Natural Strengths</span>
-        </button>
-        <button onclick="switchTab('places')" id="tab-btn-places" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
-          <i data-lucide="landmark" class="w-4 h-4 text-autumn-600"></i>
-          <span>4. Masterclass Topics & Strategy</span>
-        </button>
-        <button onclick="switchTab('practice')" id="tab-btn-practice" class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100">
-          <i data-lucide="coffee" class="w-4 h-4 text-sage-600"></i>
-          <span>5. Peaceful Practice</span>
-        </button>
+      <div>
+        <h3>Phrases that win over the family</h3>
+        <ul class="phr" id="phrases" style="padding-left:1.2em"></ul>
       </div>
-    </nav>
+    </div>
+    <h3>Role-play: what would you say?</h3>
+    <div id="roles"></div>
+  </div>
+</section>
 
-    <!-- TAB 1: FULL LESSON TRANSCRIPT -->
-    <section id="tab-panel-transcript" class="tab-panel space-y-6">
-      <div class="sanctuary-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-4">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-widest text-sage-700 font-semibold">Interactive Conversation Transcript</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-0.5">
-              Our Speaking Workshop — With Vocabulary Explained Right In Context
-            </h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <input id="transcript-search" type="text" oninput="filterTranscript()" placeholder="Search transcript or time..." class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 focus:outline-none w-48" />
-            <select id="speaker-filter" onchange="filterTranscript()" class="px-3 py-1.5 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
-              <option value="all">Both Speakers</option>
-              <option value="Tony" id="opt-student-speaker">Tony's Turns Only</option>
-              <option value="Louie">Louie Only</option>
-            </select>
-            <button onclick="toggleVocabHighlights()" id="btn-toggle-highlights" class="px-3 py-1.5 rounded-xl bg-autumn-100 text-autumn-800 border border-autumn-300 text-xs font-semibold">
-              <span>Vocab Highlights: On</span>
-            </button>
-            <button onclick="toggleAsrBadges()" id="btn-toggle-asr" class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-300 text-xs font-semibold">
-              <span>Note-Taker Fixes: Visible</span>
-            </button>
-          </div>
-        </div>
-        <div id="chapter-pills-bar" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
-      </div>
+<section id="london">
+  <div class="wrap">
+    <h2>London beyond the obvious</h2>
+    <p class="why">You said you'd run out of things to do in London. Here are seven ideas, several of them close to Richmond. Remember: south-west is best!</p>
+    <div class="grid" id="places"></div>
+  </div>
+</section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 space-y-4" id="transcript-stream-container"></div>
-        <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
-          <div class="sanctuary-card rounded-3xl p-5 sm:p-6 border-t-4 border-t-autumn-500 space-y-4 shadow-sm" id="vocab-inspector-card">
-            <div class="flex items-center justify-between gap-2 border-b border-[#e6decb] pb-3">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-autumn-700 font-semibold flex items-center gap-1.5">
-                <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                Vocabulary Spotlight
-              </span>
-              <span id="insp-time" class="px-2.5 py-0.5 rounded-full bg-parchment-100 border border-parchment-300 font-mono text-xs text-stone-700">🕒 00:00</span>
-            </div>
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <h3 id="insp-word" class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Select a word</h3>
-                <button id="insp-audio-btn" onclick="speakWord('Welcome')" class="p-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 transition shrink-0">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                <span id="insp-ipa" class="text-xs font-mono text-stone-500"></span>
-                <span id="insp-pos" class="px-2 py-0.5 text-[11px] rounded-md bg-parchment-100 text-stone-700 font-medium"></span>
-                <span id="insp-level" class="px-2 py-0.5 text-[11px] rounded-md bg-autumn-100 text-autumn-800 font-mono font-semibold"></span>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-parchment-50 border border-parchment-200 space-y-1">
-              <div class="text-[11px] font-mono uppercase tracking-wider text-stone-500">Meaning & Nuance</div>
-              <p id="insp-def" class="text-xs sm:text-sm text-slatewarm-800 leading-relaxed"></p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-1">
-              <div class="text-[11px] font-mono uppercase tracking-wider text-sage-700">How It Was Used in Our Lesson</div>
-              <p id="insp-quote" class="text-xs italic text-stone-700 leading-relaxed"></p>
-            </div>
-            <div class="flex items-center justify-between pt-1 text-xs border-t border-[#e6decb]">
-              <span class="text-stone-500" id="insp-l1-label">🇪🇸 Conexión en español:</span>
-              <span id="insp-l1" class="font-semibold text-sage-800"></span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
+<section id="crackers" class="alt">
+  <div class="wrap">
+    <h2>Pull a cracker</h2>
+    <p class="why">Pick a cracker. Guess the punchline, work out why it's funny (it's always wordplay), then take the 30-second speaking challenge.</p>
+    <div class="crks" id="crk"></div>
+    <div class="bang" id="bang" aria-live="polite"></div>
+  </div>
+</section>
 
-    <!-- TAB 2: VOCABULARY DICTIONARY -->
-    <section id="tab-panel-vocab" class="tab-panel hidden space-y-6">
-      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#e6decb] pb-5">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-widest text-autumn-700 font-semibold">Timestamped Lexicon</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900 mt-1">Vocabulary, Idioms & Expressions</h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="vocab-search" type="text" oninput="renderVocabGrid()" placeholder="Search word, meaning, time..." class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs text-stone-800 w-52" />
-            <select id="vocab-level-filter" onchange="renderVocabGrid()" class="px-3 py-2 rounded-xl bg-white border border-[#dfd0b5] text-xs font-medium text-stone-700">
-              <option value="all">All Levels (B2–C2)</option>
-              <option value="C2">C2 Mastery</option>
-              <option value="C1">C1 Advanced</option>
-              <option value="B2">B2 Upper-Intermediate</option>
-            </select>
-          </div>
-        </div>
-        <div id="vocab-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
-      </div>
-    </section>
+<footer id="homework">
+  <div class="wrap">
+    <h2>Before the next lesson</h2>
+    <ul>
+      <li>Watch <i>No Country for Old Men</i> when you're relaxed. Find one scene that uses <b>restraint</b>.</li>
+      <li>Write three sentences about networking at your company using <b>merely</b>, <b>bump into</b> and <b>network</b>.</li>
+      <li>After you visit Battersea (or anywhere on the list), send me three sentences about it.</li>
+      <li>Bonus: try a Trinidad sour and tell me whether it beats an amaretto sour.</li>
+    </ul>
+    <p class="sm">Merry Christmas, Tony, and have a brilliant trip to Richmond! · Louie<br>Check opening times before you go: many places close on 25 and 26 December, and some need booking.</p>
+  </div>
+</footer>
 
-    <!-- TAB 3: NOTE-TAKER FIXES & GENTLE NOTES -->
-    <section id="tab-panel-fixes" class="tab-panel hidden space-y-6">
-      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Your Natural Strengths & Gentle Phrasing Polishes</h2>
-        <div class="p-5 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-3">
-          <div class="font-serif font-bold text-xl text-sage-800">Expressions You Used Naturally & Accurately Today</div>
-          <div id="student-strengths-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="gentle-polishes-grid"></div>
-      </div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
 
-      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">How We Sorted Out the Automated Note-Taker's Spelling Mistakes</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="asr-fixes-grid"></div>
-      </div>
-    </section>
+/* fairy lights on the building */
+const cols=['#ff4d4d','#f4c542','#4dd17f','#5bb8ff'];
+let b='';for(let i=0;i<22;i++){const x=86+i*20.5;const y=150+Math.sin(i/3.5*Math.PI)*-1+((i%7)<3.5?12:6);b+=`<circle cx="${x}" cy="${y}" r="4" fill="${cols[i%4]}"/>`;}
+$('bulbs').innerHTML=b;
 
-    <!-- TAB 4: MASTERCLASS TOPICS -->
-    <section id="tab-panel-places" class="tab-panel hidden space-y-6">
-      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-6">
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slatewarm-900">Masterclass Frameworks & Strategic Breakdowns</h2>
-        <div id="cultural-places-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- TAB 5: PEACEFUL PRACTICE -->
-    <section id="tab-panel-practice" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Gentle Vocabulary Flashcards</h3>
-            <span id="fc-counter" class="text-xs font-mono text-stone-500">Card 1</span>
-          </div>
-          <div onclick="flipFlashcard()" class="cursor-pointer sanctuary-subcard rounded-2xl p-7 min-h-[240px] flex flex-col items-center justify-center text-center space-y-3 border-2 border-[#dfd0b5] hover:border-autumn-400 transition select-none">
-            <span id="fc-badge" class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-mono"></span>
-            <h4 id="fc-front-title" class="font-serif text-3xl font-bold text-slatewarm-900"></h4>
-            <p id="fc-sub" class="text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed"></p>
-            <div id="fc-back-details" class="hidden space-y-2 pt-2 border-t border-parchment-200 w-full">
-              <p id="fc-quote" class="text-xs italic text-sage-800"></p>
-              <p id="fc-l1" class="text-xs font-semibold text-autumn-700"></p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-2">
-            <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-xs font-semibold text-stone-700 transition">← Previous</button>
-            <button onclick="speakCurrentFlashcard()" class="px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-xs font-semibold text-sage-800 transition">🔊 Listen (UK)</button>
-            <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-xs font-semibold text-white transition">Next →</button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 sanctuary-card rounded-3xl p-6 sm:p-8 space-y-5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-serif text-2xl font-bold text-slatewarm-900">Match the Concept to Our Lesson</h3>
-            <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-mono font-semibold">0 Completed</span>
-          </div>
-          <div id="quiz-container" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-
-      <!-- 3 Thoughtful Conversation Prompts -->
-      <div class="sanctuary-card rounded-3xl p-6 sm:p-8 space-y-4">
-        <div class="flex items-center gap-2 text-autumn-800 font-serif font-bold text-2xl">
-          <i data-lucide="coffee" class="w-5 h-5 text-autumn-600"></i>
-          <span>3 Thoughtful Conversation Prompts for Tony (For Next Lesson)</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
-            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 01 • The 16-Second Elevator Pitch</span>
-            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Concise Persuasion Under Pressure</h4>
-            <p class="text-stone-600 leading-relaxed">
-              Pick a workplace proposal, audio tech upgrade, or public policy idea. Set a 16-second timer and pitch your argument directly, anchoring your points around tangible citizen impact (quality of life), concrete actions, and measurable outcomes.
-            </p>
-          </div>
-          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-autumn-500">
-            <span class="text-[11px] font-mono uppercase text-autumn-700 font-semibold">Prompt 02 • Conceptual Nuance</span>
-            <h4 class="font-serif font-bold text-lg text-slatewarm-900">Distinguishing Near-Synonyms</h4>
-            <p class="text-stone-600 leading-relaxed">
-              Practice explaining the delicate boundary between two related philosophical or emotional states without using their direct names (e.g., <em>Knowledge</em> vs. <em>Wisdom</em>, <em>Ambition</em> vs. <em>Contentment</em>, or <em>Love</em> vs. <em>Attachment</em>). Highlight who benefits and where superficiality ends.
-            </p>
-          </div>
-          <div class="sanctuary-subcard rounded-2xl p-5 space-y-2 border-l-4 border-l-sage-500">
-            <span class="text-[11px] font-mono uppercase text-sage-700 font-semibold">Prompt 03 • Storytelling with Suspense</span>
-            <h4 class="font-serif font-bold text-lg text-slatewarm-900">The Strategic Narrative Twist</h4>
-            <p class="text-stone-600 leading-relaxed">
-              Recount a surprising real-life experience (such as your Mallorca wedding encounter or meeting FC Barcelona staff). Structure your narrative so that the surprising identity or unexpected outcome is withheld until the very last sentence to build maximum curiosity.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    const LESSON_CONFIG = {
-      studentName: "Tony",
-      lessonNumber: "Latest Lesson",
-      lessonDate: "December 14, 2026",
-      lessonSubtitle: "Krisp AI Synced Transcript • 76 Turns • 4 Key Vocabulary Items",
-      l1FlagAndLabel: "🇪🇸 Conexión en español:",
-      heroHeadingHtml: `Welcome, Tony — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
-      heroIntroText: "Here is your tidy transcript from December 14, 2026 with exact timestamps and 4 flagged B2–C2 vocabulary items ready for review.",
-      defaultSpotlightKey: "absolutely"
-    };
-
-    const VOCAB_DB = {
-    "absolutely":  {
-                       "word":  "absolutely",
-                       "ipa":  "/ˌæb.səˈluːt.li/",
-                       "pos":  "adverb",
-                       "level":  "B2",
-                       "cat":  "emotions",
-                       "def":  "Completely and without any doubt.",
-                       "quote":  "Speaker 1 (02:05): \"We have a huge family. Maybe Christmas Day, there\u0027s normally about... I don\u0027t know, 25 to 30 people at Christmas dinner. And then Boxing Day...\"",
-                       "es":  "absolutely",
-                       "turnId":  "turn-22",
-                       "time":  "02:05"
-                   },
-    "actually":  {
-                     "word":  "actually",
-                     "ipa":  "/ˈæk.tʃu.ə.li/",
-                     "pos":  "adverb",
-                     "level":  "B2",
-                     "cat":  "abstract",
-                     "def":  "In fact or really—often used to clarify or gently correct.",
-                     "quote":  "Speaker 1 (02:05): \"We have a huge family. Maybe Christmas Day, there\u0027s normally about... I don\u0027t know, 25 to 30 people at Christmas dinner. And then Boxing Day...\"",
-                     "es":  "actually",
-                     "turnId":  "turn-22",
-                     "time":  "02:05"
-                 },
-    "fair-enough":  {
-                        "word":  "fair enough",
-                        "ipa":  "/feər ɪˈnʌf/",
-                        "pos":  "idiom",
-                        "level":  "B2",
-                        "cat":  "idioms",
-                        "def":  "Used to accept someone\u0027s point or explanation as reasonable.",
-                        "quote":  "Speaker 1 (06:37): \"What did you do? What did you do? Well, fair enough.\"",
-                        "es":  "fair enough",
-                        "turnId":  "turn-38",
-                        "time":  "06:37"
-                    },
-    "tradition":  {
-                      "word":  "tradition",
-                      "ipa":  "/trəˈdɪʃ.ən/",
-                      "pos":  "noun",
-                      "level":  "B2",
-                      "cat":  "travel",
-                      "def":  "A custom or belief passed down from generation to generation.",
-                      "quote":  "Speaker 1 (08:27): \"You have to take it. Christmas is about cheese. It\u0027s about cheese. Yeah. And tradition. If you\u0027ve worn it before, you should continue to wea...\"",
-                      "es":  "tradition",
-                      "turnId":  "turn-52",
-                      "time":  "08:27"
-                  }
-};
-    const TRANSCRIPT_TURNS = [
-    {
-        "id":  "turn-1",
-        "chapterId":  "chap-1",
-        "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
-        "speaker":  "Speaker 1",
-        "time":  "00:00",
-        "html":  "Around, Sorry, oh, sorry, can you hear me now?"
-    },
-    {
-        "id":  "turn-2",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "00:05",
-        "html":  "I lost you. Can you hear me?"
-    },
-    {
-        "id":  "turn-3",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "00:08",
-        "html":  "Yes, can you hear me? Yes, yes. You can hear me, okay. Sorry, sorry, that\u0027s just the transcribing. You can hear me? That\u0027s just the notes, the notes just."
-    },
-    {
-        "id":  "turn-4",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 3",
-        "time":  "00:20",
-        "html":  "Refreshed, sorry about that. There we go. Okay, good, good, good."
-    },
-    {
-        "id":  "turn-5",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "00:26",
-        "html":  "Okay, next one, mince pies. Have you ever had mince pies? Mince."
-    },
-    {
-        "id":  "turn-6",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "00:34",
-        "html":  "Mince pies. Yeah, I think I hadn\u0027t, I have them it\u0027s like a pie with mincemeat inside. Coben baked."
-    },
-    {
-        "id":  "turn-7",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "00:55",
-        "html":  "Yes, yes. Do you like them? Do you like them? I."
-    },
-    {
-        "id":  "turn-8",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "01:05",
-        "html":  "Don\u0027t know. I think I\u0027d try it, but a long time ago. I don\u0027t remember. It\u0027s not for."
-    },
-    {
-        "id":  "turn-9",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "01:10",
-        "html":  "Me. It\u0027s not for me. I\u0027m not a big fan. I don\u0027t quite like, I don\u0027t really like mince pies."
-    },
-    {
-        "id":  "turn-10",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "00:00",
-        "html":  "Sorry about that. I think Preply \u003cspan class=\"asr-fix-pill\" title=\"Automated speech-to-text transcript synced from Krisp AI.\"\u003e✨ Fixed: \"Preply\" (note-taker: \"Preply\")\u003c/span\u003e just kicks me off sometimes. If I\u0027ve been on too long, they kick me off if I\u0027ve been on too long. Don\u0027t worry. Yeah, but mince pies, they\u0027re not for me. Yeah, fruits, mincemeat... History, It\u0027s not for me. I don\u0027t quite enjoy it... And."
-    },
-    {
-        "id":  "turn-11",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "00:23",
-        "html":  "I have to say they love like sweet meat. It\u0027s, In the freaking hour, I\u0027ll do it. But I don\u0027t know."
-    },
-    {
-        "id":  "turn-12",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "00:30",
-        "html":  "Yeah, I... Yeah. I don\u0027t quite get it, to be fair. It\u0027s not very popular in my house. Mince pies, they\u0027re not very popular.- What about, what do you do on Boxing Day? So what do you normally do on Boxing Day?"
-    },
-    {
-        "id":  "turn-13",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "00:52",
-        "html":  "Nothing. Like, he hopped. We take a, long walk. We take or we do? What do you say?"
-    },
-    {
-        "id":  "turn-14",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "01:02",
-        "html":  "We take. We do. We take. Yeah."
-    },
-    {
-        "id":  "turn-15",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "01:05",
-        "html":  "Correct. Yeah. Okay. We take a long walk and, to nothing the rest of the day, maybe watch a movie, Yeah. Like that\u0027s a, That day in particular, we didn\u0027t do anything."
-    },
-    {
-        "id":  "turn-16",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "01:20",
-        "html":  "Do Yes."
-    },
-    {
-        "id":  "turn-17",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "01:21",
-        "html":  "You do..."
-    },
-    {
-        "id":  "turn-18",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "01:23",
-        "html":  "You do. So on Christmas Day, we take a walk. But on Boxing Day, we have a family rugby match. So we have a huge game of rugby. No matter the weather. No mats of the web. Okay. Yeah, it\u0027s really good. Really good. Really good."
-    },
-    {
-        "id":  "turn-19",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "01:40",
-        "html":  "That\u0027s pretty good. Yeah."
-    },
-    {
-        "id":  "turn-20",
-        "chapterId":  "chap-2",
-        "chapterTitle":  "Chapter II • Core Discussion (01:42)",
-        "speaker":  "Speaker 1",
-        "time":  "01:42",
-        "html":  "Yeah. And my cousins are giants. They\u0027re tanks, absolute tanks. But we still win. We still win well it depends how many people are there that year But normally there\u0027s a lot."
-    },
-    {
-        "id":  "turn-21",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "01:51",
-        "html":  "But do you play like with proper rugby rules like 15 against 15."
-    },
-    {
-        "id":  "turn-22",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "02:05",
-        "html":  "We have a huge family. Maybe Christmas Day, there\u0027s normally about... I don\u0027t know, 25 to 30 people at Christmas dinner. And then Boxing Day is... Is maybe 50, 60 people. Easily yeah in our house in our family Christmas Day is for You your mother and father\u0027s children. And then maybe my grandmother, maybe my auntie\u0027s My cousins, not so much my cousins \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e, maybe one aunt. And maybe a few friends and spouses and children. But Boxing Day is the whole family. All cousins from both sides. All aunties, uncles, and then their cousins. As well so our cousins as well and it is crazy \u003cspan class=\"vocab-mark\" data-vkey=\"absolutely\" onclick=\"inspectVocab(\u0027absolutely\u0027)\"\u003eAbsolutely\u003c/span\u003e crazy. That say."
-    },
-    {
-        "id":  "turn-23",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "03:10",
-        "html":  "Sounds really fun, I have to."
-    },
-    {
-        "id":  "turn-24",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "03:13",
-        "html":  "Yes. We play rugby... And then we watch movies. Watch movies. And it normally goes that the children watch horror movies and the adults watch animation movies is like the running joke. It doesn\u0027t matter... Which generation? So when I was younger, I used to watch horror movies at three, four years old. And so did these children. So did the new children. Everybody does, I don\u0027t know why. No idea why. And he does watch animation. Okay, so are you having Secret Santa? With anyone."
-    },
-    {
-        "id":  "turn-25",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "04:00",
-        "html":  "Yeah, we are having secret sentences between my girlfriend\u0027s siblings and their relatives."
-    },
-    {
-        "id":  "turn-26",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "04:11",
-        "html":  "Okay. Okay. Very nice. Very nice. You can tell me. I won\u0027t tell anyone."
-    },
-    {
-        "id":  "turn-27",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "04:17",
-        "html":  "Okay, I have here... Older brother named Pizza I got him a video game."
-    },
-    {
-        "id":  "turn-28",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "04:23",
-        "html":  "- What do you get?"
-    },
-    {
-        "id":  "turn-29",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "04:29",
-        "html":  "Wow. Yeah, they\u0027re... Was a 他 叫 什么 名 字 ? 他 叫 Tony Hawk B ros k ater 3 \u0026 4 Rem aster ed for Switch 2."
-    },
-    {
-        "id":  "turn-30",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "04:43",
-        "html":  "That\u0027s a great choice. That\u0027s a perfect choice. Perfect video game Christmas choice."
-    },
-    {
-        "id":  "turn-31",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "04:49",
-        "html":  "Yeah, but I wanted to give him like the physical game. Yeah. But probably they are... Anymore. Full switch too like they stopped doing physical games and it\u0027s all really cold now They come with a downloading code."
-    },
-    {
-        "id":  "turn-32",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "05:08",
-        "html":  "Well, technically, the... The but the cartridge was just to download the game anyway. Yeah. And Sony have just said as well, they said to this, Developers, developing studios or whatever order the last of your discs. This is the last you\u0027ll ever be able to buy. So you have to order them now because we\u0027re never making them again. That\u0027s Sony, that is, who said that. But Tony Hawk\u0027s Pro Skater 2. What would be a good way to Did you, so you have the code, you just have the code from the store? I take it. Yeah."
-    },
-    {
-        "id":  "turn-33",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "05:55",
-        "html":  "Yeah. I got him the, the cover. And he comes with a with the code to download it."
-    },
-    {
-        "id":  "turn-34",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "06:05",
-        "html":  "But So it, If I was you, This is what I would do."
-    },
-    {
-        "id":  "turn-35",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "06:06",
-        "html":  "I couldn\u0027t find the cartridge."
-    },
-    {
-        "id":  "turn-36",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "06:16",
-        "html":  "I would order off the internet very cheaply. 你知道 那 些 小 滑 板 吗 Yeah, and I\u0027d make a little box and I\u0027d put have one of those in with the code and."
-    },
-    {
-        "id":  "turn-37",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "06:24",
-        "html":  "I guess. That would have been amazing."
-    },
-    {
-        "id":  "turn-38",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "06:37",
-        "html":  "What did you do? What did you do? Well, \u003cspan class=\"vocab-mark\" data-vkey=\"fair-enough\" onclick=\"inspectVocab(\u0027fair-enough\u0027)\"\u003efair enough\u003c/span\u003e."
-    },
-    {
-        "id":  "turn-39",
-        "chapterId":  "chap-3",
-        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (06:42)",
-        "speaker":  "Tony",
-        "time":  "06:42",
-        "html":  "He lives in the US, so I sent it there already."
-    },
-    {
-        "id":  "turn-40",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "06:48",
-        "html":  "Yeah."
-    },
-    {
-        "id":  "turn-41",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "06:49",
-        "html":  "But that would have been an amazing idea. Ja."
-    },
-    {
-        "id":  "turn-42",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "06:55",
-        "html":  "I take it he\u0027s staying in the U.S.?"
-    },
-    {
-        "id":  "turn-43",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "06:59",
-        "html":  "He\u0027s saying in the US this year."
-    },
-    {
-        "id":  "turn-44",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "07:01",
-        "html":  "Yeah. I\u0027m really, me and my sisters, we\u0027re competitive, and my brothers, we\u0027re very competitive. About presence. So we\u0027re always, Yeah. I\u0027m the best uncle at Easter as well. And Christmas. And Christmas. Yeah. Do you have any gifts you need to get children."
-    },
-    {
-        "id":  "turn-45",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "07:35",
-        "html":  "No. I mean, yeah. Yeah no yeah cool."
-    },
-    {
-        "id":  "turn-46",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "07:42",
-        "html":  "Cool and do you have your christmas jumper yeah."
-    },
-    {
-        "id":  "turn-47",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "07:49",
-        "html":  "One. And I have a really cool one with lights. Nice. A lot of lights."
-    },
-    {
-        "id":  "turn-48",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "07:57",
-        "html":  "Bye."
-    },
-    {
-        "id":  "turn-49",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "08:02",
-        "html":  "Mom. My girlfriend\u0027s is, it\u0027s embarrassed. Of me. Like, she... She doesn\u0027t like it. Yeah. Well, maybe I\u0027ll take it this year and I\u0027ll use Yeah."
-    },
-    {
-        "id":  "turn-50",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "08:20",
-        "html":  "It. 100%. Yeah."
-    },
-    {
-        "id":  "turn-51",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "08:24",
-        "html":  "It\u0027s the coolest Christmas shirt ever."
-    },
-    {
-        "id":  "turn-52",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "08:27",
-        "html":  "You have to take it. Christmas is about cheese. It\u0027s about cheese. Yeah. And \u003cspan class=\"vocab-mark\" data-vkey=\"tradition\" onclick=\"inspectVocab(\u0027tradition\u0027)\"\u003etradition\u003c/span\u003e. If you\u0027ve worn it before, you should continue to wear it. Yeah. And so Do you know... What we say when you can\u0027t eat anymore at Christmas dinner. Do you know the expression?"
-    },
-    {
-        "id":  "turn-53",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "08:53",
-        "html":  ".. Expression. I\u0027m full."
-    },
-    {
-        "id":  "turn-54",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "09:01",
-        "html":  "Good, but we have another one. We say I\u0027m stuffed."
-    },
-    {
-        "id":  "turn-55",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "09:07",
-        "html":  "Unstuffed. Like the turkey."
-    },
-    {
-        "id":  "turn-56",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "09:11",
-        "html":  "Yes, exactly."
-    },
-    {
-        "id":  "turn-57",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "09:12",
-        "html":  "Unstuffed."
-    },
-    {
-        "id":  "turn-58",
-        "chapterId":  "chap-4",
-        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (09:15)",
-        "speaker":  "Speaker 1",
-        "time":  "09:15",
-        "html":  "Who cooks Christmas dinner?"
-    },
-    {
-        "id":  "turn-59",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "09:20",
-        "html":  "Well... Each Siblin? Is in charge of doing something. So we, my girlfriend and I, for example, we are in charge of drinks this year. Topços."
-    },
-    {
-        "id":  "turn-60",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "09:43",
-        "html":  "*Gasp* What are you going to make?"
-    },
-    {
-        "id":  "turn-61",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "09:48",
-        "html":  "We are going to do some Agua de Valencia. I hear that."
-    },
-    {
-        "id":  "turn-62",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "09:53",
-        "html":  "Sorry. Can you say that again, please? Sorry."
-    },
-    {
-        "id":  "turn-63",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "09:57",
-        "html":  "Agua. See you. Valencia."
-    },
-    {
-        "id":  "turn-64",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "10:01",
-        "html":  "No."
-    },
-    {
-        "id":  "turn-65",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "10:05",
-        "html":  "It\u0027s. It\u0027s a traditional cocktail from Valencia. And it\u0027s made with three different types of liquor. Cava and orange juice."
-    },
-    {
-        "id":  "turn-66",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "10:18",
-        "html":  "Carver, orange juice and three types of liquor."
-    },
-    {
-        "id":  "turn-67",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "10:21",
-        "html":  "I think it\u0027s Jean Vodka and champagne, I think."
-    },
-    {
-        "id":  "turn-68",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "10:30",
-        "html":  "So it\u0027s like a suit up. Grand Mimosa. Did you say..."
-    },
-    {
-        "id":  "turn-69",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "10:38",
-        "html":  "-יה Kind of. It\u0027s like, yeah, it\u0027s similar to Olimos, yeah."
-    },
-    {
-        "id":  "turn-70",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "10:43",
-        "html":  "Yeah. We do delicious."
-    },
-    {
-        "id":  "turn-71",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "10:44",
-        "html":  "It with natural, with fresh or unused. It\u0027s delicious. It\u0027s."
-    },
-    {
-        "id":  "turn-72",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "10:50",
-        "html":  "I bet. I bet. We drink mimosas. On Christmas Day We drink mimosas. Nice. Are you going to do, for Christmas Eve, are you going to do Glühwein?"
-    },
-    {
-        "id":  "turn-73",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "11:08",
-        "html":  "No. No, I did it one year, but like a couple of years ago, But no this year. But maybe we have some. Like around we take something. How would you say that? Like we go out and take some..."
-    },
-    {
-        "id":  "turn-74",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "11:26",
-        "html":  "But you... You wouldn\u0027t really grab it, but you go out for Glühwein. You go to a Christmas market, You\u0027ll go out for Glühwein, right? Go Yeah."
-    },
-    {
-        "id":  "turn-75",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Tony",
-        "time":  "11:38",
-        "html":  "Out for Glühwein."
-    },
-    {
-        "id":  "turn-76",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Speaker 1",
-        "time":  "11:40",
-        "html":  "Okay. Yeah. Yeah. You know, when you\u0027re a, yeah. Yeah. I\u0027m going to reconnect because my connection is very bad for some reason. I\u0027m sure it\u0027s because... I actually don\u0027t know why it is. Interesting, I don\u0027t know why my connection is bad. I\u0027m just going to do a quick check, sorry... Speed test? Okay, I\u0027m going to disconnect and connect again because it\u0027s... I like it. I like it. Yeah. Sorry."
-    }
+const topics1=[
+ ['A snap election in Spain','Spain is holding an election a year early. You said you used to feel more hope about elections, but now you think "they\'re all the same". In English we call an early election a snap election.'],
+ ['Your go-to drink','Amber beer, or an amaretto sour with no ice, served in a coupe. You\'re "not a big drinker": one drink and then you stick to water.'],
+ ['"It\'s not what you know" (Financial Times)','You read the whole article beautifully. Your "know" sounds very English! It says the best networkers don\'t chase business goals. They spend time with people they genuinely like, and referrals follow. We also looked at an investment bank that merely asked every client for two referrals.'],
+ ['Sleazy salesmen','Louie\'s story: while rebuilding a building in Oxford, a fire-alarm salesman hounded him every day, even though he\'d already bought a system. He was perfectly nice, but it was a very hard sell!'],
+ ['South-west is best','Louie\'s top tip for Christmas: Battersea. See the power station (Apple\'s London HQ is inside, and you can go up a chimney), walk a dog from Battersea Dogs & Cats Home in Battersea Park, and take a riverside walk past the pubs to the MI6 building at Vauxhall.']
 ];
-    const STUDENT_STRENGTHS = [
-    {
-        "time":  "🕒 00:34",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 00:34.",
-        "quote":  "Tony: \"Mince pies. Yeah, I think I hadn\u0027t, I have them it\u0027s like a pie with mincemeat inside. Coben baked.\""
-    },
-    {
-        "time":  "🕒 04:29",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 04:29.",
-        "quote":  "Tony: \"Wow. Yeah, they\u0027re... Was a 他 叫 什么 名 字 ? 他 叫 Tony Hawk B ros k ater 3 \u0026 4 Rem aster ed for Switch 2.\""
-    },
-    {
-        "time":  "🕒 08:24",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 08:24.",
-        "quote":  "Tony: \"It\u0027s the coolest Christmas shirt ever.\""
-    },
-    {
-        "time":  "🕒 11:08",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 11:08.",
-        "quote":  "Tony: \"No. No, I did it one year, but like a couple of years ago, But no this year. But maybe we have some. Like around we take something...\""
-    }
+const topics2=[
+ ['Mince pies','You tried them a long time ago. Louie\'s verdict: "Not for me." Remember, there\'s no meat in them.'],
+ ['Boxing Day','Your family goes for a long walk and does nothing for the rest of the day. Louie\'s family plays a huge rugby match with 50 to 60 people, whatever the weather!'],
+ ['Secret Santa','You got your girlfriend\'s brother in the US <i>Tony Hawk\'s Pro Skater 3 + 4</i>, as a download code. Louie\'s idea: put a mini fingerboard skateboard in the box with the code.'],
+ ['The Christmas jumper','Yours has lots of lights and your girlfriend is embarrassed by it. Take it anyway: Christmas is all about cheese and tradition!'],
+ ['Drinks duty','Each sibling is in charge of something. You and your girlfriend are doing the drinks, including Agua de Valencia: cava, fresh orange juice, vodka and gin.']
 ];
-    const GENTLE_POLISHES = [
-    {
-        "topic":  "Natural Connectors",
-        "said":  "Linking ideas quickly in conversation",
-        "natural":  "Use \u0027actually\u0027, \u0027honestly\u0027, and \u0027fair enough\u0027 to buy thinking time.",
-        "why":  "Natural discourse markers keep speech smooth without rushing."
-    },
-    {
-        "topic":  "Phrasal Verbs in Speech",
-        "said":  "Formal single-word verbs",
-        "natural":  "Mix in \u0027figure out\u0027, \u0027sort out\u0027, and \u0027catch up\u0027.",
-        "why":  "Native speakers rely heavily on phrasal verbs in everyday conversation."
-    }
+const topicHtml=t=>t.map(x=>`<div class="topic"><b class="t">${esc(x[0])}</b><p>${x[1]}</p></div>`).join('');
+$('topics1').innerHTML=topicHtml(topics1);$('topics2').innerHTML=topicHtml(topics2);
+
+const vocab=[
+ ['merely','/ˈmɪə.li/','Only, simply; it shows something is small or easy.','"The bank merely asked for two referrals at the end of every meeting."','= simplemente, solo'],
+ ['to bump into someone','/bʌmp ˈɪn.tuː/','To meet someone you know by chance.','"Three friends live on my road, so I bump into them every now and then."','= encontrarse con alguien por casualidad'],
+ ['sleazy','/ˈsliː.zi/','Dishonest and manipulative, in an unpleasant way.','"The salesman\'s hard sell felt a bit sleazy."','≈ sórdido, poco ético'],
+ ['altruistic','/ˌæl.truˈɪs.tɪk/','Helping others without wanting anything in return.','"Good networking should be altruistic."','= altruista'],
+ ['à propos of nothing','/ˌæp.rəˈpəʊ/','Suddenly, not connected to what was being discussed.','"À propos of nothing, he asked if I liked jazz."','≠ a propósito (on purpose)! False friend'],
+ ['a referral','/rɪˈfɜː.rəl/','When someone recommends you to a new client or employer.','"My partner\'s company pays a bonus for referrals."','= una recomendación'],
+ ['a trial period','/ˈtraɪ.əl ˌpɪə.ri.əd/','The first weeks of a new job, when you can still be let go. Also called a probation period.','"You get the bonus once they pass their trial period."','= periodo de prueba'],
+ ['best practice','/best ˈpræk.tɪs/','The best, most accepted way of doing something.','"Asking for referrals is best practice in sales."','= buenas prácticas'],
+ ['a snap election','/snæp ɪˈlek.ʃən/','An election called earlier than planned.','"The government called a snap election a year early."','= elecciones anticipadas'],
+ ['your go-to …','/ˈɡəʊ.tuː/','The thing you usually choose.','"My go-to drink is an amaretto sour."','= tu … de siempre'],
+ ['to hound someone','/haʊnd/','To keep following or pressuring someone.','"He hounded me day in, day out."','= acosar, perseguir'],
+ ['I\'m stuffed','/stʌft/','I\'m so full I can\'t eat any more (informal). Yes, like the turkey!','"That was lovely, I\'m absolutely stuffed."','= estoy lleno, no puedo más']
 ];
-    const ASR_FIXES = {
-    "time":  "00:00",
-    "speaker":  "Note-taker",
-    "wrong":  "Preply",
-    "right":  "Preply",
-    "note":  "Automated speech-to-text transcript synced from Krisp AI."
-};
-    const CULTURAL_PLACES = {
-    "meta":  "12-14-2026",
-    "badge":  "Lesson Overview",
-    "title":  "Full Session Transcript \u0026 Vocabulary",
-    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 76 speaking turns and 4 highlighted B2–C2 vocabulary items.",
-    "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
-    "tags":  [
-                 "transcript",
-                 "vocabulary",
-                 "fluency"
-             ]
-};
-    const QUIZ_QUESTIONS = [
-    {
-        "q":  "1. Which word or phrase from today\u0027s lesson means: \"Completely and without any doubt.\"?",
-        "options":  [
-                        "absolutely",
-                        "actually",
-                        "fair enough"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027absolutely\u0027 (B2) — Completely and without any doubt."
-    },
-    {
-        "q":  "2. Which word or phrase from today\u0027s lesson means: \"In fact or really—often used to clarify or gently correct.\"?",
-        "options":  [
-                        "actually",
-                        "fair enough",
-                        "tradition"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027actually\u0027 (B2) — In fact or really—often used to clarify or gently correct."
-    },
-    {
-        "q":  "3. Which word or phrase from today\u0027s lesson means: \"Used to accept someone\u0027s point or explanation as reasonable.\"?",
-        "options":  [
-                        "fair enough",
-                        "tradition",
-                        "resilience"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027fair enough\u0027 (B2) — Used to accept someone\u0027s point or explanation as reasonable."
-    },
-    {
-        "q":  "4. Which word or phrase from today\u0027s lesson means: \"A custom or belief passed down from generation to generation.\"?",
-        "options":  [
-                        "tradition",
-                        "perspective",
-                        "resilience"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027tradition\u0027 (B2) — A custom or belief passed down from generation to generation."
-    }
+$('vocab').innerHTML=vocab.map((v,i)=>`<div class="v"><button class="speak" type="button" data-say="${i}" aria-label="Hear ${esc(v[0])}">🔊</button><span class="w">${esc(v[0])}</span><span class="ipa">${esc(v[1])}</span><p>${esc(v[2])}</p><p class="ex">${esc(v[3])}</p><p class="es">🇪🇸 ${esc(v[4])}</p></div>`).join('');
+$('vocab').addEventListener('click',e=>{const b=e.target.closest('.speak');if(!b||!window.speechSynthesis)return;const v=vocab[+b.dataset.say];const u=new SpeechSynthesisUtterance(v[0].replace('…','')+'. '+v[3]);u.lang='en-GB';u.rate=.9;const gb=speechSynthesis.getVoices().find(x=>x.lang==='en-GB');if(gb)u.voice=gb;speechSynthesis.cancel();speechSynthesis.speak(u);});
+
+const polish=[
+ ['I have a good networking.','I have a good network.','"Networking" is the activity; "a network" is the people you know.'],
+ ['I had more illusion about elections.','I used to be more hopeful / excited about elections.','False friend: "ilusión" ≠ illusion. In English, an illusion is something that isn\'t real.'],
+ ['They all will be corrupted in four years.','They\'ll all be corrupt within four years.','"Corrupt" is the adjective; "all" goes after "will".'],
+ ['…surpass the period of approval','…pass their trial period / probation period','The fixed expressions are "trial period" and "probation period".'],
+ ['We take… or we do a long walk?','We go for a long walk. / We take a long walk.','"Go for a walk" is the most natural; "do a walk" isn\'t used.'],
+ ['Unstuffed!','I\'m stuffed!','No "un": you are full of food, just like the turkey.']
 ];
-    const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
+$('polish').innerHTML=polish.map(p=>`<span class="a">${esc(p[0])}</span><span class="arr" aria-hidden="true">→</span><span class="b">${esc(p[1])}</span><span class="n">${esc(p[2])}</span>`).join('');
 
-    // CORE APPLICATION ENGINE
-    let currentCardIndex = 0;
-    let isCardFlipped = false;
-    let quizAnswered = new Set();
-    let speechRate = 1.0;
+const factsB=[
+ ['The architect of Battersea Power Station also designed the famous red telephone box.',true,'Sir Giles Gilbert Scott designed the outside of the power station and the classic red phone box. He also designed the power station that is now the Tate Modern.'],
+ ['Battersea still produces about a fifth of London\'s electricity.',false,'At its peak it supplied around a fifth of London\'s power, but it stopped producing electricity in 1983 and stood empty for decades.'],
+ ['A giant inflatable pig once escaped from its chimneys.',true,'In 1976, Pink Floyd were photographing a huge inflatable pig between the chimneys for their album <i>Animals</i>. It broke loose, floated over London and finally came down on a farm in Kent.'],
+ ['The building is made mainly of concrete.',false,'It\'s brick, millions of bricks. It\'s one of the largest brick buildings in Europe.'],
+ ['You can ride a glass lift up one of the chimneys.',true,'"Lift 109" takes you 109 metres up the north-west chimney, with a 360° view across London.'],
+ ['Apple has its London offices inside the old boiler house.',true,'The building reopened in 2022 with shops, restaurants and offices, and Apple\'s London campus is inside.']
+];
+const factsS=[
+ ['There are two famous bagel shops right next door to each other on Brick Lane.',true,'The white-signed Beigel Bake and the yellow-signed Beigel Shop are neighbours, and Londoners love arguing about which is better.'],
+ ['Beigel Bake closes at midnight.',false,'It\'s open 24 hours a day, which makes it a legend for night owls, taxi drivers and people on their way home from a night out.'],
+ ['"Beigel" is a spelling mistake.',false,'It reflects the Yiddish pronunciation brought by the Jewish families who settled in London\'s East End in the late 1800s.'],
+ ['The most famous order is a hot salt beef bagel with mustard.',true,'Thick slices of hand-carved salt beef with sharp English mustard (and a gherkin if you like). Expect a queue!'],
+ ['Brick Lane is only famous for bagels.',false,'It\'s also the heart of "Banglatown", famous for its curry houses, plus street art and Sunday markets.']
+];
+let seen=0,right=0;
+const tf=(id,arr)=>{$(id).innerHTML=arr.map((f,i)=>`<div class="fact" data-k="${id}-${i}"><p class="st">${esc(f[0])}</p><div class="btns"><button type="button" data-a="1">True</button><button type="button" data-a="0">False</button></div><p class="ans"><span class="verdict"></span> ${f[2]}</p></div>`).join('');
+ $(id).addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const card=bt.closest('.fact');const f=arr[+card.dataset.k.split('-')[1]];const ok=(bt.dataset.a==='1')===f[1];
+  card.classList.add('done',ok?'right':'wrong');card.querySelector('.verdict').textContent=(ok?'Correct! ':'Not quite! ')+(f[1]?'It\'s true.':'It\'s false.');
+  seen++;if(ok)right++;$('score').textContent=`Score: ${right} / ${seen}`+(seen===factsB.length+factsS.length?(right>=9?' · Brilliant!':' · Well done!'):'');});};
+tf('tfB',factsB);tf('tfS',factsS);
 
-    function initHeaderAndHero() {
-      document.getElementById('page-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary | ${LESSON_CONFIG.lessonNumber}`;
-      document.getElementById('brand-initial').textContent = LESSON_CONFIG.studentName.charAt(0).toUpperCase();
-      document.getElementById('brand-title').textContent = `${LESSON_CONFIG.studentName}'s Peaceful English Sanctuary`;
-      document.getElementById('brand-badge').textContent = `${LESSON_CONFIG.lessonNumber} • ${LESSON_CONFIG.lessonSubtitle}`;
-      document.getElementById('hero-meta-pill').textContent = `${LESSON_CONFIG.lessonDate} • ${LESSON_CONFIG.lessonSubtitle}`;
-      document.getElementById('hero-heading').innerHTML = LESSON_CONFIG.heroHeadingHtml;
-      document.getElementById('hero-intro').textContent = LESSON_CONFIG.heroIntroText;
-      document.getElementById('opt-student-speaker').value = LESSON_CONFIG.studentName;
-      document.getElementById('opt-student-speaker').textContent = `${LESSON_CONFIG.studentName}'s Turns Only`;
-      document.getElementById('stat-vocab-count').textContent = `${Object.keys(VOCAB_DB).length} Items`;
-      document.getElementById('stat-fixes-count').textContent = `${ASR_FIXES.length} Fixes`;
+const xvocab=[
+ ['Christmas cracker','A paper tube two people pull apart. It goes bang and has a paper crown, a small toy and a terrible joke inside.'],
+ ['Pigs in blankets','Small sausages wrapped in bacon, served with the turkey.'],
+ ['Mince pie','A small sweet pie with dried fruit and spices. There\'s no meat in it!'],
+ ['The King\'s Speech','The King\'s Christmas message on TV at 3pm on Christmas Day.'],
+ ['Boxing Day','26 December. People eat leftovers, go for long walks, go to the sales or watch football (or rugby, at Louie\'s house!).'],
+ ['Secret Santa','Everyone draws a name and buys one present for that person.'],
+ ['Christmas jumper','A deliberately silly festive sweater. Extra points for lights!'],
+ ['Mulled wine','Hot spiced wine, the British version of Glühwein. You "go out for mulled wine" at a Christmas market.']
+];
+$('xvocab').innerHTML=xvocab.map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td></tr>`).join('');
+const phrases=[['Can I give you a hand?','Offer to help in the kitchen.'],['Shall I put the kettle on?','A very British way to be useful.'],['You shouldn\'t have!','Polite surprise when you get a present.'],['That was lovely. I\'m absolutely stuffed.','After the big meal.'],['Please don\'t go to any trouble.','When they want to make something special for you.'],['I couldn\'t eat another thing, honestly.','Saying no to a third helping, politely.']];
+$('phrases').innerHTML=phrases.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
+const roles=[
+ ['Your father-in-law offers you a third plate of turkey. You\'re full.','"That\'s really kind, but I couldn\'t eat another thing, honestly. It was delicious."'],
+ ['Your Secret Santa gift is a jumper you really don\'t like.','"Oh, you shouldn\'t have! That\'s very… festive. I\'ll definitely wear it today."'],
+ ['Her mum asks how Christmas works in Spain.','Talk about Nochebuena on the 24th, the twelve grapes at New Year, and Reyes and the roscón on 6 January.'],
+ ['Someone asks what\'s in your Agua de Valencia.','"It\'s cava, fresh orange juice, a bit of vodka and gin. It\'s a bit like a mimosa, but stronger!"']
+];
+$('roles').innerHTML=roles.map(r=>`<details><summary>${esc(r[0])}</summary><p><b>Sample answer:</b> ${esc(r[1])}</p></details>`).join('');
 
-      const chapters = TRANSCRIPT_TURNS.filter(t => t.chapterId && t.chapterTitle);
-      document.getElementById('chapter-pills-bar').innerHTML = chapters.map(c => `
-        <button onclick="scrollToChapter('${c.chapterId}')" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-autumn-100 text-stone-700 text-xs font-medium transition border border-parchment-200">
-          ${c.time} • ${c.chapterTitle.split('•')[1] || c.chapterTitle}
-        </button>
-      `).join('');
-    }
+const places=[
+ ['Battersea Power Station','Battersea · Louie\'s favourite building','Shops, restaurants, Christmas events and Lift 109 up a chimney. Then walk through Battersea Park and along the river to the MI6 building.','"There\'s absolutely loads to do there."'],
+ ['Kew Gardens Christmas trail','Kew · a stone\'s throw from Richmond','You told me it\'s your favourite place: the evening light trail through the gardens.','"We could walk it off after Christmas dinner."'],
+ ['Richmond Park at sunrise','Richmond','Hundreds of wild deer. From King Henry\'s Mound you can see St Paul\'s Cathedral, about ten miles away.','"It\'s the perfect place to clear your head."'],
+ ['Leadenhall Market','The City','A Victorian covered market with an ornate roof. It was Diagon Alley in the first Harry Potter film.','"You\'d never find it by accident."'],
+ ['Beigel Bake, Brick Lane','Shoreditch · open 24 hours','Order the hot salt beef bagel with mustard. Then try the yellow shop next door and decide which is better!','"It\'s worth the queue."'],
+ ['Prince Charles Cinema','Leicester Square','An independent cinema with cult classics, marathons and sing-along screenings.','"It\'s right up my street."'],
+ ['Sky Garden','The City','A free garden and viewing deck at the top of a skyscraper. Book a slot online in advance.','"It doesn\'t cost a penny."']
+];
+$('places').innerHTML=places.map(p=>`<article class="card"><span class="tag">${esc(p[1])}</span><h4>${esc(p[0])}</h4><p>${esc(p[2])}</p><p class="say">${esc(p[3])}</p></article>`).join('');
 
-    function renderTranscript() {
-      const container = document.getElementById('transcript-stream-container');
-      const searchVal = (document.getElementById('transcript-search')?.value || '').toLowerCase().trim();
-      const speakerFilter = document.getElementById('speaker-filter')?.value || 'all';
+const crackers=[
+ ['Why did the turkey join the band?','Because it had the drumsticks.','A drumstick is a turkey leg, and also the stick you use to play the drums.','Talk for 30 seconds about the worst present you\'ve ever received. No "um" or "er"!'],
+ ['What do you call Santa\'s little helpers?','Subordinate clauses.','"Santa Claus" sounds like "Santa clause". A subordinate clause is part of a sentence that can\'t stand alone.','Explain how to play Parchís to your mother-in-law in 30 seconds, without saying "piece".'],
+ ['What do you get if you cross a bell with a skunk?','Jingle smells.','"Jingle Bells" becomes "jingle smells", because skunks smell terrible.','Convince me to visit Battersea Power Station in 30 seconds. Use "absolutely loads to do".'],
+ ['How does Darth Vader know what you got for Christmas?','He felt your presents.','In Star Wars he says "I feel your presence". "Presence" and "presents" sound the same.','You have 30 seconds: describe a perfect Boxing Day from morning to night.'],
+ ['Why is it always so cold at Christmas?','Because it\'s in Decembrrrr.','"Brrr" is the noise you make when you\'re cold.','Sell Valencia to a Londoner in 30 seconds. Why should they visit in winter?'],
+ ['What\'s Santa\'s favourite type of music?','Wrap.','"Rap" and "wrap" sound the same, and Santa wraps presents.','In 30 seconds, explain how to make Agua de Valencia.'],
+ ['What do you call a reindeer with no eyes?','No idea.','Say "no-eye deer" quickly and it sounds like "no idea".','Tell me about a time you bumped into someone unexpectedly. Use "bump into"!'],
+ ['What do snowmen eat for breakfast?','Frosties.','Frosties are a UK breakfast cereal, and frost is ice, like a snowman.','Taboo! Describe a Christmas cracker without saying "pull", "bang", "paper" or "Christmas".']
+];
+const crkSvg=c=>`<svg viewBox="0 0 120 50" aria-hidden="true" style="color:${c}"><g class="l"><path d="M0 6 L24 17 L24 33 L0 44Z" fill="currentColor"/><rect x="24" y="13" width="36" height="24" rx="3" fill="currentColor"/><rect x="40" y="13" width="8" height="24" fill="#f4c542"/></g><g class="r"><rect x="60" y="13" width="36" height="24" rx="3" fill="currentColor"/><rect x="72" y="13" width="8" height="24" fill="#f4c542"/><path d="M120 6 L96 17 L96 33 L120 44Z" fill="currentColor"/></g></svg>`;
+const crkEl=$('crk'),bang=$('bang');
+crkEl.innerHTML=crackers.map((c,i)=>`<button class="crk" type="button" data-i="${i}" aria-label="Pull cracker ${i+1}">${crkSvg(i%2?'#1e6b4a':'#c8102e')}<span>${i+1}</span></button>`).join('');
+let tick=null;
+crkEl.addEventListener('click',e=>{
+ const b=e.target.closest('.crk');if(!b)return;const c=crackers[+b.dataset.i];
+ crkEl.querySelectorAll('.crk').forEach(x=>x.classList.remove('on'));b.classList.add('pulled','on');clearInterval(tick);
+ bang.classList.remove('show');void bang.offsetWidth;
+ bang.innerHTML=`<p class="joke">${esc(c[0])}</p><details><summary>Reveal the punchline</summary><p><b>${esc(c[1])}</b></p></details><details><summary>Why is it funny?</summary><p>${esc(c[2])}</p></details><p class="lbl">Your challenge</p><p style="margin:0">${esc(c[3])}</p><div class="timer"><button type="button" id="go">Start 30 seconds</button><output id="left">30</output></div>`;
+ bang.classList.add('show');
+ $('go').addEventListener('click',()=>{let n=30;const o=$('left');o.textContent=n;clearInterval(tick);tick=setInterval(()=>{n--;o.textContent=n>0?n:'Time\'s up!';if(n<=0)clearInterval(tick)},1000);});
+});
 
-      let html = '';
-      TRANSCRIPT_TURNS.forEach(turn => {
-        if (turn.chapterTitle && speakerFilter === 'all' && !searchVal) {
-          html += `
-            <div id="${turn.chapterId}" class="pt-3 pb-1">
-              <div class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sage-100/90 via-parchment-100 to-autumn-50 border border-sage-200 flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-sage-800 shadow-sm">
-                <span>${turn.chapterTitle}</span>
-              </div>
-            </div>
-          `;
-        }
-        if (speakerFilter !== 'all' && turn.speaker !== speakerFilter) return;
-        const plainText = turn.html.replace(/<[^>]+>/g, '').toLowerCase();
-        if (searchVal && !plainText.includes(searchVal) && !turn.time.includes(searchVal)) return;
-
-        const isStudent = turn.speaker !== 'Louie';
-        const cardStyle = isStudent
-          ? 'bg-[#fffdf9] border-l-4 border-l-autumn-500 border border-[#e6decb]'
-          : 'bg-[#f8faf8] border-l-4 border-l-sage-600 border border-[#d8e4dc]';
-        const badgeStyle = isStudent
-          ? 'bg-autumn-100 text-autumn-800 border-autumn-200'
-          : 'bg-sage-100 text-sage-800 border-sage-200';
-
-        html += `
-          <article id="${turn.id}" class="rounded-2xl p-4 sm:p-5 ${cardStyle} shadow-sm transition-all duration-300 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeStyle}">
-                  ${isStudent ? '🎙️ ' + turn.speaker : '🍂 Louie'}
-                </span>
-                <span class="font-mono text-xs text-stone-500">🕒 ${turn.time}</span>
-              </div>
-              <button onclick="speakPlainTurn('${turn.id}')" class="text-stone-400 hover:text-sage-700 transition p-1 rounded-lg">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            <div class="text-sm sm:text-[15px] text-slatewarm-800 leading-relaxed">${turn.html}</div>
-          </article>
-        `;
-      });
-
-      container.innerHTML = html;
-      lucide.createIcons();
-      initVocabTooltips();
-    }
-
-    function initVocabTooltips() {
-      document.querySelectorAll('.vocab-mark').forEach(el => {
-        const key = el.getAttribute('data-vkey');
-        const item = VOCAB_DB[key];
-        if (!item) return;
-        if (el._tippy) el._tippy.destroy();
-        tippy(el, {
-          theme: 'autumn-sanctuary',
-          allowHTML: true,
-          interactive: true,
-          animation: 'shift-away',
-          maxWidth: 320,
-          content: `
-            <div class="p-2.5 space-y-2 text-left">
-              <div class="flex items-center justify-between gap-2 border-b border-parchment-200 pb-1.5">
-                <div>
-                  <span class="font-serif font-bold text-base text-slatewarm-900">${item.word}</span>
-                  <span class="block font-mono text-[10px] text-stone-500">${item.ipa} • ${item.pos}</span>
-                </div>
-                <div class="flex items-center gap-1">
-                  <span class="px-1.5 py-0.5 rounded bg-autumn-100 text-autumn-800 font-mono text-[10px] font-bold">${item.level}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-800 font-mono text-[10px]">🕒 ${item.time}</span>
-                </div>
-              </div>
-              <p class="text-xs text-stone-700 leading-snug">${item.def}</p>
-              <div class="flex items-center justify-between pt-1 text-[11px] border-t border-parchment-200">
-                <span class="text-sage-800 font-semibold">${item.l1 || ''}</span>
-                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-sage-700 text-white text-[10px] font-semibold">🔊 Listen</button>
-              </div>
-            </div>
-          `
-        });
-      });
-    }
-
-    function inspectVocab(key) {
-      const item = VOCAB_DB[key];
-      if (!item) return;
-      document.getElementById('insp-time').textContent = `🕒 ${item.time}`;
-      document.getElementById('insp-word').textContent = item.word;
-      document.getElementById('insp-ipa').textContent = item.ipa;
-      document.getElementById('insp-pos').textContent = item.pos;
-      document.getElementById('insp-level').textContent = item.level;
-      document.getElementById('insp-def').textContent = item.def;
-      document.getElementById('insp-quote').textContent = item.quote;
-      document.getElementById('insp-l1-label').textContent = LESSON_CONFIG.l1FlagAndLabel;
-      document.getElementById('insp-l1').textContent = item.l1 || '';
-      document.getElementById('insp-audio-btn').setAttribute('onclick', `speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')`);
-    }
-
-    function renderVocabGrid() {
-      const grid = document.getElementById('vocab-cards-grid');
-      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
-      const levelFilter = document.getElementById('vocab-level-filter')?.value || 'all';
-
-      const entries = Object.entries(VOCAB_DB).filter(([key, item]) => {
-        if (levelFilter !== 'all' && item.level !== levelFilter) return false;
-        if (search) {
-          const hay = `${item.word} ${item.def} ${item.l1 || ''} ${item.time}`.toLowerCase();
-          if (!hay.includes(search)) return false;
-        }
-        return true;
-      });
-
-      grid.innerHTML = entries.map(([key, item]) => `
-        <div class="sanctuary-subcard rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-autumn-400">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-autumn-100 text-autumn-800 font-mono text-[11px] font-bold">${item.level}</span>
-                <span class="px-2 py-0.5 rounded-md bg-parchment-100 text-stone-600 text-[11px]">${item.pos}</span>
-              </div>
-              <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="px-2.5 py-0.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 font-mono text-[11px] font-semibold">
-                🕒 ${item.time} ↗
-              </button>
-            </div>
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <div>
-                <h3 class="font-serif text-xl font-bold text-slatewarm-900">${item.word}</h3>
-                <span class="text-xs font-mono text-stone-500">${item.ipa}</span>
-              </div>
-              <button onclick="speakWord('${item.word.replace(/\s*\(.*?\)/g, '').replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-parchment-100 hover:bg-sage-100 text-sage-800">
-                <i data-lucide="volume-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${item.def}</p>
-            <p class="text-xs italic text-stone-500 bg-parchment-50 p-2.5 rounded-xl border border-parchment-200">${item.quote}</p>
-          </div>
-          <div class="pt-2 border-t border-parchment-200 flex items-center justify-between text-xs">
-            <span class="text-sage-800 font-medium">${item.l1 || ''}</span>
-            <button onclick="jumpToTranscriptTurn('${item.turnId}', '${key}')" class="text-autumn-700 hover:underline font-semibold text-[11px]">See in Transcript →</button>
-          </div>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    function jumpToTranscriptTurn(turnId, vocabKey) {
-      switchTab('transcript');
-      setTimeout(() => {
-        if (vocabKey) inspectVocab(vocabKey);
-        const el = document.getElementById(turnId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.classList.remove('turn-highlight-flash');
-          void el.offsetWidth;
-          el.classList.add('turn-highlight-flash');
-        }
-      }, 100);
-    }
-
-    function renderFixesAndPlaces() {
-      // 1. Natural Strengths
-      const strengthsContainer = document.getElementById('student-strengths-grid');
-      if (strengthsContainer && Array.isArray(STUDENT_STRENGTHS)) {
-        strengthsContainer.innerHTML = STUDENT_STRENGTHS.map(s => {
-          const time = s.time || '⭐ Observed Today';
-          const phrase = s.phrase || s.title || '';
-          const note = s.note || s.desc || s.quote || '';
-          return `
-            <div class="p-4 rounded-2xl bg-white/95 border border-sage-200/90 shadow-sm space-y-1.5 transition hover:border-sage-400">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] text-sage-700 font-semibold">${time}</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage-100 text-sage-800 font-medium">Natural Reflex</span>
-              </div>
-              <div class="font-bold text-slatewarm-900 text-sm leading-snug">${phrase}</div>
-              <p class="text-stone-600 text-xs leading-relaxed">${note}</p>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 2. Gentle Phrasing Polishes
-      const polishesContainer = document.getElementById('gentle-polishes-grid');
-      if (polishesContainer && Array.isArray(GENTLE_POLISHES)) {
-        polishesContainer.innerHTML = GENTLE_POLISHES.map(p => {
-          const topic = p.topic || 'Phrasing Polish';
-          const time = p.time || '';
-          const said = p.said || p.spoken || '';
-          const natural = p.natural || p.polished || '';
-          const why = p.why || p.note || '';
-          const safeAudio = (natural || '').replace(/'/g, "\\'");
-          return `
-            <div class="sanctuary-subcard rounded-2xl p-5 space-y-3 border-l-4 border-l-sage-500 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-sage-800 font-serif text-sm">${topic}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-parchment-100 font-mono text-[11px] text-stone-600 border border-parchment-200">🕒 ${time}</span>
-              </div>
-              <div class="p-3 rounded-xl bg-autumn-50/70 border border-autumn-200/80 text-xs text-stone-600 space-y-1">
-                <div class="font-semibold text-autumn-800 uppercase text-[10px] tracking-wider">In the moment:</div>
-                <div class="italic text-stone-700 font-medium">"${said}"</div>
-              </div>
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs text-slatewarm-900 flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-semibold text-sage-800 uppercase text-[10px] tracking-wider">Natural Polish:</div>
-                  <strong class="text-slatewarm-900 text-sm font-serif">"${natural}"</strong>
-                </div>
-                ${natural ? `<button onclick="speakWord('${safeAudio}')" class="p-2 rounded-xl bg-white text-sage-700 hover:bg-sage-100 border border-sage-200 transition shadow-xs" title="Listen">🔊</button>` : ''}
-              </div>
-              <p class="text-xs text-stone-600 leading-relaxed pt-0.5">${why}</p>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 3. ASR Speech-to-Text Corrections
-      const fixesContainer = document.getElementById('asr-fixes-grid');
-      if (fixesContainer && Array.isArray(ASR_FIXES)) {
-        fixesContainer.innerHTML = ASR_FIXES.map(f => `
-          <div class="sanctuary-subcard rounded-2xl p-4 sm:p-5 space-y-2.5 border-t-4 border-t-autumn-400 shadow-sm hover:border-autumn-500 transition">
-            <div class="flex items-center justify-between text-[11px] font-mono">
-              <span class="font-semibold text-autumn-700 px-2 py-0.5 rounded-md bg-autumn-50 border border-autumn-200">${f.speaker}</span>
-              <span class="text-stone-500">🕒 ${f.time}</span>
-            </div>
-            <div class="p-2 rounded-lg bg-parchment-50 border border-parchment-200 text-xs text-stone-500 line-through">
-              Note-taker wrote: "${f.wrong}"
-            </div>
-            <div class="text-sm font-serif font-bold text-sage-800 flex items-center gap-1.5">
-              <span>✨ Said: "${f.right}"</span>
-            </div>
-            <p class="text-xs text-stone-600 leading-relaxed">${f.note}</p>
-          </div>
-        `).join('');
-      }
-
-      // 4. Masterclass Topics & Strategy
-      const placesContainer = document.getElementById('cultural-places-grid');
-      if (placesContainer && Array.isArray(CULTURAL_PLACES)) {
-        placesContainer.innerHTML = CULTURAL_PLACES.map(c => `
-          <div class="sanctuary-subcard rounded-2xl p-6 sm:p-7 space-y-4 border-l-4 border-l-autumn-500 shadow-sm hover:border-autumn-600 transition">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-mono text-autumn-700 font-semibold px-2.5 py-0.5 rounded-full bg-autumn-50 border border-autumn-200">${c.meta}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-autumn-100 text-autumn-800 text-[11px] font-medium border border-autumn-200">${c.badge}</span>
-            </div>
-            <h3 class="font-serif text-2xl sm:text-[1.65rem] font-bold text-slatewarm-900 leading-snug">${c.title}</h3>
-            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${c.desc}</p>
-            <div class="p-4 rounded-xl bg-parchment-50 border border-parchment-200 text-xs sm:text-sm italic text-stone-700 leading-relaxed border-l-2 border-l-autumn-400">
-              ${c.quote}
-            </div>
-            ${c.tags && c.tags.length ? `
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${c.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 text-[10px] font-mono border border-sage-200">#${t}</span>`).join('')}
-              </div>
-            ` : ''}
-          </div>
-        `).join('');
-      }
-    }
-
-    function renderFlashcard() {
-      const key = FLASHCARD_KEYS[currentCardIndex];
-      const item = VOCAB_DB[key];
-      if (!item) return;
-      document.getElementById('fc-counter').textContent = `Card ${currentCardIndex + 1} of ${FLASHCARD_KEYS.length}`;
-      document.getElementById('fc-badge').textContent = `${item.time} • ${item.pos} (${item.level})`;
-      document.getElementById('fc-front-title').textContent = item.word;
-      const subEl = document.getElementById('fc-sub');
-      const backEl = document.getElementById('fc-back-details');
-      if (!isCardFlipped) {
-        subEl.textContent = `${item.ipa} — Click card to reveal meaning & lesson context`;
-        backEl.classList.add('hidden');
-      } else {
-        subEl.textContent = item.def;
-        document.getElementById('fc-quote').textContent = item.quote;
-        document.getElementById('fc-l1').textContent = item.l1 || '';
-        backEl.classList.remove('hidden');
-      }
-    }
-    function flipFlashcard() { isCardFlipped = !isCardFlipped; renderFlashcard(); }
-    function nextFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % FLASHCARD_KEYS.length; renderFlashcard(); }
-    function prevFlashcard() { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + FLASHCARD_KEYS.length) % FLASHCARD_KEYS.length; renderFlashcard(); }
-    function speakCurrentFlashcard() { const item = VOCAB_DB[FLASHCARD_KEYS[currentCardIndex]]; if (item) speakWord(item.word); }
-
-    function renderQuiz() {
-      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((q, qIdx) => `
-        <div class="sanctuary-subcard rounded-2xl p-4 space-y-2.5">
-          <p class="text-xs sm:text-sm font-medium text-slatewarm-900">${q.q}</p>
-          <div class="flex flex-wrap gap-2">
-            ${q.options.map((opt, oIdx) => `
-              <button id="qbtn-${qIdx}-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})" class="px-3 py-1.5 rounded-xl border border-[#dfd0b5] bg-parchment-50 hover:bg-autumn-100 text-xs font-medium text-stone-700 transition">${opt}</button>
-            `).join('')}
-          </div>
-          <p id="qexp-${qIdx}" class="hidden text-xs text-sage-800 bg-sage-50 p-2.5 rounded-xl border border-sage-200"></p>
-        </div>
-      `).join('');
-    }
-
-    function answerQuiz(qIdx, oIdx) {
-      const q = QUIZ_QUESTIONS[qIdx];
-      const expEl = document.getElementById(`qexp-${qIdx}`);
-      q.options.forEach((_, idx) => {
-        const btn = document.getElementById(`qbtn-${qIdx}-${idx}`);
-        if (idx === q.correct) btn.className = 'px-3 py-1.5 rounded-xl border border-sage-500 bg-sage-600 text-white text-xs font-semibold';
-        else if (idx === oIdx) btn.className = 'px-3 py-1.5 rounded-xl border border-autumn-300 bg-autumn-100 text-autumn-900 text-xs';
-      });
-      expEl.textContent = `✨ ${q.explain || q.exp || ''}`;
-      expEl.classList.remove('hidden');
-      if (oIdx === q.correct && !quizAnswered.has(qIdx)) {
-        quizAnswered.add(qIdx);
-        document.getElementById('quiz-score-badge').textContent = `${quizAnswered.size} / ${QUIZ_QUESTIONS.length} Completed`;
-        if (quizAnswered.size === QUIZ_QUESTIONS.length && typeof confetti === 'function') {
-          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
-        }
-      }
-    }
-
-    function switchTab(tabName) {
-      ['transcript', 'vocab', 'fixes', 'places', 'practice'].forEach(t => {
-        const panel = document.getElementById(`tab-panel-${t}`);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        if (t === tabName) {
-          panel.classList.remove('hidden');
-          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 bg-sage-700 text-white shadow-sm';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-stone-700 hover:bg-parchment-100';
-        }
-      });
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function filterTranscript() { renderTranscript(); }
-    function scrollToChapter(chapId) {
-      document.getElementById('speaker-filter').value = 'all';
-      document.getElementById('transcript-search').value = '';
-      renderTranscript();
-      const el = document.getElementById(chapId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    let highlightsOn = true;
-    function toggleVocabHighlights() {
-      highlightsOn = !highlightsOn;
-      document.body.classList.toggle('hide-vocab-highlights', !highlightsOn);
-      document.getElementById('btn-toggle-highlights').querySelector('span').textContent = `Vocab Highlights: ${highlightsOn ? 'On' : 'Off'}`;
-    }
-
-    let asrBadgesOn = true;
-    function toggleAsrBadges() {
-      asrBadgesOn = !asrBadgesOn;
-      document.body.classList.toggle('hide-asr-fixes', !asrBadgesOn);
-      document.getElementById('btn-toggle-asr').querySelector('span').textContent = `Note-Taker Fixes: ${asrBadgesOn ? 'Visible' : 'Hidden'}`;
-    }
-
-    function setThemeMood(mood) { document.body.setAttribute('data-theme', mood); }
-    function setVoiceRate(rate) { speechRate = rate; }
-
-    function speakWord(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-GB';
-      utter.rate = speechRate;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakPlainTurn(turnId) {
-      const turn = TRANSCRIPT_TURNS.find(t => t.id === turnId);
-      if (!turn) return;
-      const temp = document.createElement('div');
-      temp.innerHTML = turn.html;
-      temp.querySelectorAll('.asr-fix-pill').forEach(el => el.remove());
-      speakWord(temp.textContent || '');
-    }
-
-    // Web Audio API Soundscape Engine
-    let audioCtx = null, soundscapePlaying = false, masterGain = null, lfoTimer = null, currentFilter = null;
-    function buildNoiseBuffer(ctx) {
-      const bufferSize = ctx.sampleRate * 4;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = buffer.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        b3 = 0.86650 * b3 + white * 0.3104856;
-        b4 = 0.55000 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.0168980;
-        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
-        b6 = white * 0.115926;
-      }
-      return buffer;
-    }
-
-    function toggleSoundscape() {
-      const label = document.getElementById('soundscape-label');
-      if (!soundscapePlaying) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const noiseSource = audioCtx.createBufferSource();
-        noiseSource.buffer = buildNoiseBuffer(audioCtx);
-        noiseSource.loop = true;
-        currentFilter = audioCtx.createBiquadFilter();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = parseFloat(document.getElementById('soundscape-volume').value || '0.22');
-        noiseSource.connect(currentFilter);
-        currentFilter.connect(masterGain);
-        masterGain.connect(audioCtx.destination);
-        noiseSource.start();
-        audioCtx._activeSource = noiseSource;
-        soundscapePlaying = true;
-        changeSoundscapePreset(document.getElementById('soundscape-preset').value);
-        label.textContent = 'London Breeze: Playing';
-      } else {
-        if (lfoTimer) clearInterval(lfoTimer);
-        if (audioCtx && audioCtx._activeSource) { try { audioCtx._activeSource.stop(); } catch (e) {} }
-        soundscapePlaying = false;
-        label.textContent = 'London Breeze Audio: Off';
-      }
-    }
-
-    function changeSoundscapePreset(preset) {
-      if (!currentFilter || !audioCtx) return;
-      if (lfoTimer) clearInterval(lfoTimer);
-      if (preset === 'breeze') {
-        currentFilter.type = 'bandpass';
-        currentFilter.frequency.value = 340;
-      } else if (preset === 'rain') {
-        currentFilter.type = 'lowpass';
-        currentFilter.frequency.value = 880;
-      } else {
-        currentFilter.type = 'lowpass';
-        currentFilter.frequency.value = 240;
-      }
-    }
-    function updateSoundscapeVolume(val) { if (masterGain && audioCtx) masterGain.gain.value = parseFloat(val); }
-
-    // Canvas Autumn Leaves Engine
-    const canvas = document.getElementById('autumn-breeze-canvas');
-    const ctx = canvas.getContext('2d');
-    let leaves = [], leafMode = 1, breezeTime = 0;
-    const LEAF_COLORS = ['rgba(190,111,56,0.42)', 'rgba(211,140,87,0.40)', 'rgba(165,191,177,0.42)', 'rgba(203,179,142,0.45)'];
-    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    function rebuildLeaves() {
-      const count = leafMode === 1 ? 15 : leafMode === 2 ? 30 : 0;
-      leaves = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        size: 6 + Math.random() * 8, speedY: 0.35 + Math.random() * 0.55, speedX: 0.25 + Math.random() * 0.45,
-        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.014, swayOffset: Math.random() * 100,
-        color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
-      }));
-    }
-    function cycleLeafBreeze() {
-      leafMode = (leafMode + 1) % 3;
-      document.getElementById('leaves-label').textContent = leafMode === 1 ? 'Leaves: Gentle' : leafMode === 2 ? 'Leaves: Breeze' : 'Leaves: Still';
-      rebuildLeaves();
-    }
-    function animateLeaves() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (leafMode !== 0) {
-        breezeTime += 0.01;
-        leaves.forEach(l => {
-          l.y += l.speedY; l.x += l.speedX + Math.sin(breezeTime + l.swayOffset) * 0.45; l.angle += l.spin;
-          if (l.y > canvas.height + 20) { l.y = -20; l.x = Math.random() * canvas.width; }
-          if (l.x > canvas.width + 20) l.x = -20;
-          ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.angle); ctx.fillStyle = l.color;
-          ctx.beginPath(); ctx.ellipse(0, 0, l.size, l.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-        });
-      }
-      requestAnimationFrame(animateLeaves);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      initHeaderAndHero();
-      renderTranscript();
-      renderVocabGrid();
-      renderFixesAndPlaces();
-      renderFlashcard();
-      renderQuiz();
-      if (LESSON_CONFIG.defaultSpotlightKey) inspectVocab(LESSON_CONFIG.defaultSpotlightKey);
-      rebuildLeaves();
-      animateLeaves();
-      lucide.createIcons();
-    });
-  </script>
+/* snow */
+const cv=$('snow'),ctx=cv.getContext('2d');let flakes=[],on=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=null;
+try{if(localStorage.getItem('tonySnow')==='off')on=false}catch(e){}
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight;flakes=Array.from({length:Math.min(110,Math.round(innerWidth/12))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,d:Math.random()*6}))};
+const dark=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+const draw=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle=dark()?'rgba(255,255,255,.75)':'rgba(170,200,220,.75)';for(const f of flakes){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}raf=requestAnimationFrame(draw)};
+const setSnow=v=>{on=v;$('snowBtn').textContent='Snow: '+(v?'on':'off');$('snowBtn').setAttribute('aria-pressed',v);cancelAnimationFrame(raf);ctx.clearRect(0,0,cv.width,cv.height);if(v)draw();try{localStorage.setItem('tonySnow',v?'on':'off')}catch(e){}};
+const ro=new ResizeObserver(size);ro.observe(document.body);size();setSnow(on);
+$('snowBtn').addEventListener('click',()=>setSnow(!on));
+}
+</script>
 </body>
 </html>
